@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Page Loader Animation -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <h1 class="animated-title">Expense Tracker</h1>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="header">
+            <h1>Expense Tracker</h1>
+            <div class="header-actions">
+                <span id="datetime"></span>
+                <button id="toggleTheme" class="icon-btn">🌙</button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Total Balance</p>
+                <h2 id="balance">$0</h2>
+            </div>
+            <div class="stat-card income-card">
+                <p>Income</p>
+                <h3 id="income">$0</h3>
+            </div>
+            <div class="stat-card expense-card">
+                <p>Expense</p>
+                <h3 id="expense">$0</h3>
+            </div>
+        </div>
+
+        <!-- Add Transaction -->
+        <div class="add-section">
+            <h3>➕ Add Transaction</h3>
+            <form id="form" class="form-row">
+                <input type="text" id="text" placeholder="Description" required>
+                <input type="number" id="amount" placeholder="Amount (+ for income, - for expense)" required>
+                <button type="submit" class="btn-primary">Add</button>
+            </form>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <input type="text" id="search" placeholder="🔍 Search...">
+            <select id="monthFilter">
+                <option value="all">All Months</option>
+            </select>
+            <button id="exportCSV" class="btn-outline">📄 Export CSV</button>
+        </div>
+
+        <!-- Transaction Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody id="list"></tbody>
+            </table>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary" id="monthlySummary"></div>
+
+
+        <!-- AI Chatbot -->
+        <div id="aiChatbot" class="chatbot-container">
+            <div class="chatbot-header">
+                <strong>🤖 AI Financial Assistant</strong>
+                <button id="toggleChatbot" class="toggle-chat">▼</button>
+            </div>
+            <div id="chatbotBody" class="chatbot-body">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="ai-message">
+                        👋 Hello! Ask me about your spending habits!
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Ask something... (balance, spending, tips)">
+                    <button id="sendChat" class="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
